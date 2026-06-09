@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderCapture</title>
+    <!-- Modern Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="logo-container">
+            <img src="Photos/logo.png" alt="WanderCapture Logo" class="logo"
+                onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNmZjdmNTAiLz48L3N2Zz4='">
+            <h1>WanderCapture</h1>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html" class="active">Home</a>
+            <a href="photographer.html">Photographers</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <div class="header-actions">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search destinations..." class="search-input">
+                <button id="searchBtn" class="search-btn"><i class="fas fa-search"></i></button>
+                <div class="search-dropdown" id="searchDropdown"></div>
+            </div>
+            <div class="auth-buttons">
+                <a href="login.html" class="login-btn">Log In</a>
+                <a href="signup.html" class="signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Capture Your Journey</h2>
+                <p>Book professional photographers around the world and preserve your memories forever.</p>
+                <a href="booking.html" class="cta-button">
+                    Book a Shoot <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="places-section">
+            <div class="section-header">
+                <h2>Popular Destinations</h2>
+                <p>Explore stunning locations for your next photoshoot</p>
+            </div>
+            <div class="places-grid" id="placesGrid">
+                <div class="place-card" style="cursor: pointer;" onclick="window.location.href='place.html?id=1'">
+                    <img src="Photos/sitakund.png" alt="Sitakund" class="places-image"
+                        onerror="this.src='https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=600&q=80'">
+                    <div class="place-info">
+                        <h3>Sitakund</h3>
+                    </div>
+                </div>
+                <div class="place-card" style="cursor: pointer;" onclick="window.location.href='place.html?id=2'">
+                    <img src="Photos/lulung.png" alt="Lulung" class="places-image"
+                        onerror="this.src='https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=600&q=80'">
+                    <div class="place-info">
+                        <h3>Lulung</h3>
+                    </div>
+                </div>
+                <div class="place-card" style="cursor: pointer;" onclick="window.location.href='place.html?id=3'">
+                    <img src="Photos/barehipani.jpg" alt="Barehipani" class="places-image"
+                        onerror="this.src='https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=600&q=80'">
+                    <div class="place-info">
+                        <h3>Barehipani</h3>
+                    </div>
+                </div>
+                <div class="place-card" style="cursor: pointer;" onclick="window.location.href='place.html?id=4'">
+                    <img src="Photos/bluelake.png" alt="Blue Lake" class="places-image"
+                        onerror="this.src='https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=600&q=80'">
+                    <div class="place-info">
+                        <h3>Blue Lake</h3>
+                    </div>
+                </div>
+                <div class="place-card" style="cursor: pointer;" onclick="window.location.href='place.html?id=5'">
+                    <img src="Photos/devkund.png" alt="Devkund" class="places-image"
+                        onerror="this.src='https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=600&q=80'">
+                    <div class="place-info">
+                        <h3>Devkund</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>WanderCapture</h2>
+                <p>Your memories, beautifully captured.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 WanderCapture. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

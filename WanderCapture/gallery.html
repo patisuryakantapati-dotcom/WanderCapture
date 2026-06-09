@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photographer Profile - WanderCapture</title>
+    <!-- Modern Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="gallery.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="logo-container">
+            <img src="Photos/logo.png" alt="WanderCapture Logo" class="logo"
+                onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNmZjdmNTAiLz48L3N2Zz4='">
+            <h1>WanderCapture</h1>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="photographer.html">Photographers</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <div class="header-actions">
+            <div class="search-container">
+                <input type="text" placeholder="Search destinations..." class="search-input">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="auth-buttons">
+                <a href="login.html" class="login-btn">Log In</a>
+                <a href="signup.html" class="signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="gallery-main">
+        <div id="gallery-content">
+            <div style="text-align: center; padding: 50px;">
+                <i class="fas fa-spinner fa-spin fa-3x" style="color: var(--primary-color);"></i>
+                <p style="margin-top: 15px;">Loading Photographers...</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const galleryContent = document.getElementById('gallery-content');
+
+            try {
+                const response = await fetch('http://localhost:8000/photographers');
+                if (!response.ok) throw new Error('Failed to fetch');
+                const photographers = await response.json();
+
+                if (photographers.length === 0) {
+                    galleryContent.innerHTML = '<div style="text-align:center; padding:50px;"><h2>No photographers found.</h2></div>';
+                    return;
+                }
+
+                let html = '';
+                photographers.forEach((p, index) => {
+                    const isReverse = index % 2 !== 0 ? 'flex-direction: row-reverse;' : '';
+
+                    html += `
+                    <section class="profile-hero" id="photographer-${p.id}">
+                        <div class="profile-container" style="${isReverse}">
+                            <div class="profile-image-wrapper">
+                                <img src="${p.image || ''}" alt="${p.name}" class="profile-img" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(p.name)}&background=ff7f50&color=fff&size=400'">
+                            </div>
+                            <div class="profile-details">
+                                <h1>${p.name}</h1>
+                                <div class="profile-badges">
+                                    <span class="badge"><i class="fas fa-map-marker-alt"></i>${p.location || 'Unknown'}</span>
+                                    <span class="badge"><i class="fas fa-briefcase"></i> ${p.experience || 'New'}</span>
+                                    <span class="badge"><i class="fas fa-camera"></i> ${p.specialties || 'General'}</span>
+                                </div>
+                                <p class="profile-bio">${p.bio || 'Professional photographer.'}</p>
+                                <div class="profile-actions">
+                                    <a href="booking.html?id=${p.id}" class="book-btn">
+                                        Book Photographer <i class="fas fa-calendar-check"></i>
+                                    </a>
+                                    <button class="message-btn" onclick="openModal('messageModal')"><i class="fas fa-comment-dots"></i> Message</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="portfolio-section">
+                        <div class="section-header">
+                            <h2>Portfolio Gallery</h2>
+                            <p>Recent work by ${p.name}</p>
+                        </div>
+                        <div class="gallery-grid">
+                            <div class="gallery-item large">
+                                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Work">
+                                <div class="overlay"><span>Featured Work</span></div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" alt="Work">
+                                <div class="overlay"><span>Featured Work</span></div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://images.unsplash.com/photo-1542442828-287217bfb87f?auto=format&fit=crop&w=600&q=80" alt="Work">
+                                <div class="overlay"><span>Featured Work</span></div>
+                            </div>
+                        </div>
+                    </section>
+                    `;
+                });
+
+                galleryContent.innerHTML = html;
+            } catch (err) {
+                console.error(err);
+                galleryContent.innerHTML = '<div style="text-align:center; padding:50px; color: red;"><h2>Error loading photographers. Check if the backend is running.</h2></div>';
+            }
+        });
+    </script>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>WanderCapture</h2>
+                <p>Your memories, beautifully captured.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 WanderCapture. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Message Modal -->
+    <div class="modal-overlay" id="messageModal">
+        <div class="modal-content">
+            <h3>Send a Message</h3>
+            <form id="messageForm">
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="msgSubject" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="msgBody" placeholder="Hello! I'd like to ask about your photography services..."
+                        required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" onclick="closeModal('messageModal')">Cancel</button>
+                    <button type="submit" class="primary-btn">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+        document.getElementById('messageForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeModal('messageModal');
+            alert('Message sent successfully to the photographer!');
+            e.target.reset();
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

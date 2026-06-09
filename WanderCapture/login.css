@@ -1,0 +1,370 @@
+/* Modernize Login CSS */
+:root {
+    --primary-color: #ff7f50;
+    /* Coral from style.css */
+    --primary-hover: #e0673f;
+    --secondary-color: #3349b7;
+    --text-primary: #1a1a2e;
+    --text-secondary: #666;
+    --bg-light: #f8f9fa;
+    --bg-white: #ffffff;
+    --input-bg: #f5f7fa;
+    --border-radius-lg: 16px;
+    --border-radius-md: 10px;
+    --border-radius-sm: 6px;
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease-in-out;
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-glass: 0 8px 32px rgba(31, 38, 135, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, rgba(255, 127, 80, 0.1), rgba(51, 73, 183, 0.1)), url('Photos/wallpaper.png') no-repeat center center/cover;
+    /* Use the same aesthetic as main website */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(8px);
+    z-index: 0;
+}
+
+/* Back Button */
+.back-home {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    z-index: 10;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-fast);
+}
+
+.back-home:hover {
+    color: var(--primary-color);
+    transform: translateX(-5px);
+}
+
+/* Login Wrapper & Container */
+.login-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+.login-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--border-radius-lg);
+    padding: 40px 35px;
+    box-shadow: var(--shadow-glass);
+    width: 100%;
+}
+
+/* Header */
+.login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.brand-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: var(--border-radius-md);
+    margin-bottom: 15px;
+    box-shadow: var(--shadow-sm);
+}
+
+.login-header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.login-header p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* Form Groups and Inputs */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.input-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon-wrapper i {
+    position: absolute;
+    left: 16px;
+    color: #9aa0a6;
+    font-size: 1.1rem;
+    transition: var(--transition-fast);
+}
+
+.input-icon-wrapper input {
+    width: 100%;
+    padding: 14px 14px 14px 45px;
+    border: 1px solid #e0e4e8;
+    border-radius: var(--border-radius-md);
+    background-color: var(--input-bg);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    transition: var(--transition-normal);
+    outline: none;
+}
+
+.input-icon-wrapper input:focus {
+    background-color: var(--bg-white);
+    border-color: rgba(255, 127, 80, 0.5);
+    box-shadow: 0 0 0 4px rgba(255, 127, 80, 0.1);
+}
+
+.input-icon-wrapper input:focus+i,
+.input-icon-wrapper input:not(:placeholder-shown)~i {
+    color: var(--primary-color);
+}
+
+.forgot-password {
+    text-align: right;
+    margin-top: 8px;
+}
+
+.forgot-password a {
+    color: var(--secondary-color);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.forgot-password a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* Role Selection (Radio Buttons) */
+.role-selection {
+    margin-bottom: 5px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px;
+}
+
+.radio-option {
+    flex: 1;
+    cursor: pointer;
+}
+
+.radio-option input {
+    display: none;
+}
+
+.radio-btn {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border: 1px solid #e0e4e8;
+    border-radius: var(--border-radius-md);
+    background-color: var(--input-bg);
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: var(--transition-normal);
+}
+
+.radio-option input:checked+.radio-btn {
+    background-color: rgba(255, 127, 80, 0.1);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.radio-option:hover .radio-btn {
+    background-color: #ebedf0;
+}
+
+.radio-option input:checked+.radio-btn:hover {
+    background-color: rgba(255, 127, 80, 0.15);
+}
+
+/* Captcha Section */
+.captcha-section {
+    background: var(--input-bg);
+    padding: 15px;
+    border-radius: var(--border-radius-md);
+    border: 1px dashed #ced4da;
+}
+
+.captcha-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.captcha-display {
+    flex: 1;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: #2c3e50;
+    background: #e2e6ea;
+    padding: 10px;
+    border-radius: var(--border-radius-sm);
+    text-align: center;
+    user-select: none;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0, 0, 0, 0.03) 10px, rgba(0, 0, 0, 0.03) 20px);
+}
+
+.refresh-btn {
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: var(--transition-fast);
+}
+
+.refresh-btn:hover {
+    background: #253898;
+}
+
+.refresh-btn:active {
+    transform: rotate(180deg);
+}
+
+.captcha-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.95rem;
+    text-align: center;
+    letter-spacing: 2px;
+    outline: none;
+    transition: var(--transition-normal);
+}
+
+.captcha-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 127, 80, 0.1);
+}
+
+/* Submit Button */
+.submit-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 16px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: var(--transition-normal);
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(255, 127, 80, 0.3);
+}
+
+.submit-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 127, 80, 0.4);
+}
+
+/* Footer Section */
+.login-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.login-footer p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.login-footer a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.login-footer a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 30px 20px;
+    }
+
+    .back-home {
+        top: 15px;
+        left: 15px;
+        font-size: 0.85rem;
+        padding: 8px 12px;
+    }
+}

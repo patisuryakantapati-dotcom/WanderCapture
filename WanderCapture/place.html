@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Details - WanderCapture</title>
+    <!-- Modern Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="place.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <a href="index.html" class="logo-container">
+            <img src="Photos/logo.png" alt="WanderCapture Logo" class="logo"
+                onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNmZjdmNTAiLz48L3N2Zz4='">
+            <h1>WanderCapture</h1>
+        </a>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="photographer.html">Photographers</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+        <div class="header-actions">
+            <!-- Simple action to go back -->
+            <a href="index.html" class="login-btn">Back to Search</a>
+        </div>
+    </header>
+
+    <main id="place-main">
+        <div style="text-align: center; padding: 150px;">
+            <i class="fas fa-spinner fa-spin fa-3x" style="color: var(--primary-color);"></i>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>WanderCapture</h2>
+                <p>Your memories, beautifully captured.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+            const mainContent = document.getElementById('place-main');
+
+            if (!id) {
+                mainContent.innerHTML = '<div style="text-align:center; padding:150px;"><h2>No place ID provided.</h2><a href="index.html" style="color:#ff7f50; text-decoration: underline; margin-top:20px; display:inline-block;">Go back</a></div>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:8000/places/${id}`);
+                if (!response.ok) throw new Error('Place not found');
+                const place = await response.json();
+
+                mainContent.innerHTML = `
+                    <section class="place-hero" style="background: url('${place.image}') no-repeat center center/cover;">
+                        <div class="place-overlay"></div>
+                        <div class="place-content">
+                            <h1>${place.name}</h1>
+                            <p style="font-size: 1.2rem; margin-bottom: 30px;"><i class="fas fa-map-marker-alt" style="color: #ff7f50;"></i> Explore the breathtaking beauty of ${place.name}.</p>
+                            <a href="photographer.html" class="cta-button">Browse Photographers <i class="fas fa-camera"></i></a>
+                        </div>
+                    </section>
+                `;
+            } catch (err) {
+                console.error(err);
+                mainContent.innerHTML = '<div style="text-align:center; padding:150px; color: red;"><h2>Failed to load place details. It might not exist.</h2><a href="index.html" style="color:#ff7f50; text-decoration: underline; margin-top:20px; display:inline-block;">Go back</a></div>';
+            }
+        });
+    </script>
+</body>
+
+</html>

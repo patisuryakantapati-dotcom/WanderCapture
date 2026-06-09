@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - WanderCapture</title>
+    <!-- Modern Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="signup.css">
+</head>
+
+<body>
+
+    <!-- Back to Home Button -->
+    <a href="index.html" class="back-home">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+    <div class="signup-wrapper">
+        <div class="signup-container">
+            <div class="signup-header">
+                <img src="Photos/logo.png" alt="WanderCapture Logo" class="brand-logo"
+                    onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNmZjdmNTAiLz48L3N2Zz4='">
+                <h1>Create Account</h1>
+                <p>Join WanderCapture to start your journey.</p>
+            </div>
+
+            <form id="signupForm" onsubmit="return handleSignup(event)">
+                <div class="form-group role-selection">
+                    <label>Signup As:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="role" value="user" required checked>
+                            <span class="radio-btn">Explorer</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="role" value="photographer">
+                            <span class="radio-btn">Photographer</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-icon-wrapper">
+                        <i class="far fa-user"></i>
+                        <input type="text" id="fullName" placeholder="Full Name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-icon-wrapper">
+                        <i class="far fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-phone-alt fa-flip-horizontal"></i>
+                        <input type="tel" id="phone" placeholder="Phone Number" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                    </div>
+                </div>
+
+                <!-- CAPTCHA Section -->
+                <div class="form-group captcha-section" id="captchaGroup">
+                    <label>Security Check</label>
+                    <div class="captcha-controls">
+                        <span id="captcha" class="captcha-display"></span>
+                        <button type="button" class="refresh-btn" onclick="generateCaptcha()" title="Refresh Captcha">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <input type="text" id="captchaInput" placeholder="Enter characters above" required
+                        class="captcha-input">
+                </div>
+
+                <button type="button" class="submit-btn" id="sendOtpBtn" onclick="sendOTP()">Send OTP to Mobile</button>
+
+                <div class="form-group" id="otpGroup" style="display: none; margin-top: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Enter the OTP sent to your
+                        phone <span id="demoOtpText" style="color: #ff7f50; font-size: 0.85rem;"></span></label>
+                    <div class="input-icon-wrapper" style="text-align: center;">
+                        <input type="text" id="otpInput" placeholder="6-digit OTP" maxlength="6"
+                            style="letter-spacing: 5px; font-size: 1.2rem; text-align: center;">
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="verifySignupBtn"
+                    style="display: none; background-color: #28a745;">Verify OTP & Sign Up</button>
+            </form>
+
+            <div class="signup-footer">
+                <p>Already have an account? <a href="login.html">Log In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="captcha.js"></script>
+    <script>
+        async function sendOTP() {
+            // Validate captcha first
+            if (!validateCaptcha()) {
+                return false;
+            }
+
+            const phone = document.getElementById('phone').value;
+            if (!phone || phone.length < 5) {
+                alert("Please enter a valid phone number first.");
+                return;
+            }
+
+            const sendBtn = document.getElementById('sendOtpBtn');
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending OTP...';
+            sendBtn.disabled = true;
+
+            try {
+                const response = await fetch('http://localhost:8000/send-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert(data.message);
+
+                    // Show OTP fields
+                    document.getElementById('otpGroup').style.display = 'block';
+                    document.getElementById('verifySignupBtn').style.display = 'block';
+
+                    // Hide Captcha and Send OTP button and disable phone input
+                    sendBtn.style.display = 'none';
+                    document.getElementById('captchaGroup').style.display = 'none';
+                    document.getElementById('phone').readOnly = true;
+
+                    // MOCK: show OTP on UI for testing smoothly
+                    document.getElementById('demoOtpText').innerText = `(Mock OTP: ${data.mock_otp})`;
+
+                } else {
+                    alert(data.error || 'Failed to send OTP.');
+                    sendBtn.innerHTML = 'Send OTP to Mobile';
+                    sendBtn.disabled = false;
+                }
+            } catch (error) {
+                console.error('Error sending OTP:', error);
+                alert('Database offline! Cannot send OTP right now.');
+                sendBtn.innerHTML = 'Send OTP to Mobile';
+                sendBtn.disabled = false;
+            }
+        }
+
+        async function handleSignup(event) {
+            event.preventDefault();
+
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const otp = document.getElementById('otpInput').value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match.");
+                return false;
+            }
+
+            if (!otp || otp.length < 4) {
+                alert("Please enter a valid OTP.");
+                return false;
+            }
+
+            const verifyBtn = document.getElementById('verifySignupBtn');
+            verifyBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+            verifyBtn.disabled = true;
+
+            try {
+                const response = await fetch('http://localhost:8000/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fullName, email, phone, password, role, otp })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Signup successful! Phone verified.');
+                    window.location.href = 'login.html';
+                } else {
+                    alert(data.error || 'Signup failed.');
+                    verifyBtn.innerHTML = 'Verify OTP & Sign Up';
+                    verifyBtn.disabled = false;
+                }
+            } catch (error) {
+                console.error('Error signing up:', error);
+                alert('Database offline! Cannot complete signup.');
+                verifyBtn.innerHTML = 'Verify OTP & Sign Up';
+                verifyBtn.disabled = false;
+            }
+
+            return false;
+        }
+    </script>
+</body>
+
+</html>

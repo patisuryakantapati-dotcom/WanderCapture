@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - WanderCapture</title>
+    <!-- Modern Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <!-- Back to Home Button -->
+    <a href="index.html" class="back-home">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="login-header">
+                <img src="Photos/logo.png" alt="WanderCapture Logo" class="brand-logo"
+                    onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNmZjdmNTAiLz48L3N2Zz4='">
+                <h1>Welcome Back</h1>
+                <p>Please enter your details to sign in.</p>
+            </div>
+
+            <form id="loginForm" onsubmit="return handleLogin(event)">
+                <div class="form-group role-selection">
+                    <label>Login As:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="role" value="user" required checked>
+                            <span class="radio-btn">Explorer</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="role" value="photographer">
+                            <span class="radio-btn">Photographer</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="role" value="admin">
+                            <span class="radio-btn">Admin</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-icon-wrapper">
+                        <i class="far fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <div class="forgot-password">
+                        <a href="#">Forgot password?</a>
+                    </div>
+                </div>
+
+                <!-- CAPTCHA Section -->
+                <div class="form-group captcha-section">
+                    <label>Security Check</label>
+                    <div class="captcha-controls">
+                        <span id="captcha" class="captcha-display"></span>
+                        <button type="button" class="refresh-btn" onclick="generateCaptcha()" title="Refresh Captcha">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <input type="text" id="captchaInput" placeholder="Enter characters above" required
+                        class="captcha-input">
+                </div>
+
+                <button type="submit" class="submit-btn">Sign In</button>
+            </form>
+
+            <div class="login-footer">
+                <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="captcha.js"></script>
+    <script>
+        async function handleLogin(event) {
+            event.preventDefault();
+
+            // Validate captcha
+            if (!validateCaptcha()) {
+                return false;
+            }
+
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch('http://localhost:8000/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password, role })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Save user to session storage
+                    sessionStorage.setItem('loggedInUser', JSON.stringify(data.user || { email, role }));
+
+                    alert('Login successful!');
+                    if (role === 'photographer') {
+                        const pid = data.user && data.user.photographerId ? data.user.photographerId : '1';
+                        window.location.href = `profile.html?id=${pid}&loggedIn=true&mode=photographer`;
+                    } else if (role === 'explorer' || role === 'user') {
+                        window.location.href = `profile.html?email=${encodeURIComponent(email)}&mode=explorer&loggedIn=true`;
+                    } else {
+                        window.location.href = 'profile.html?mode=admin';
+                    }
+                } else {
+                    alert(data.error || 'Invalid credentials.');
+                }
+            } catch (e) {
+                console.error("Backend login failed. Falling back to local storage.", e);
+                // Fallback to local storage
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                let user = users.find(u => u.email === email && u.password === password && u.role === role);
+
+                // Admin bypass since admins cannot signup
+                if (role === 'admin' && email === 'admin@admin.com' && password === 'admin123') {
+                    user = { role: 'admin', email: email };
+                }
+
+                if (user) {
+                    sessionStorage.setItem('loggedInUser', JSON.stringify(user));
+                    alert('Login successful! (Offline Mode)');
+                    if (role === 'photographer') {
+                        window.location.href = `profile.html?id=${email.split('@')[0]}&loggedIn=true&mode=photographer`;
+                    } else if (role === 'explorer' || role === 'user') {
+                        window.location.href = `profile.html?email=${encodeURIComponent(email)}&mode=explorer&loggedIn=true`;
+                    } else {
+                        window.location.href = 'profile.html?mode=admin';
+                    }
+                } else {
+                    alert('Invalid credentials and could not reach server.');
+                }
+            }
+
+            return false;
+        }
+    </script>
+</body>
+
+</html>
